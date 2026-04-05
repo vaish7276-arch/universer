@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Background palette */
+  --bg-base:      #0d0d0f;
+  --bg-mid:       #111114;
+  --bg-surface:   #17171c;
+  --bg-raised:    #1e1e25;
+  --bg-overlay:   rgba(255,255,255,0.04);
+
+  /* Silver gradient text */
+  --silver-grad: linear-gradient(135deg,
+    #5a5a5a 0%,
+    #b8b8b8 22%,
+    #e8e8e8 42%,
+    #ffffff 55%,
+    #d4d4d4 68%,
+    #909090 82%,
+    #c8c8c8 100%
+  );
+
+  /* Glass */
+  --glass-bg:     rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.09);
+  --glass-glow:   rgba(255,255,255,0.02);
+
+  /* Borders */
+  --border-subtle:  rgba(255,255,255,0.06);
+  --border-dim:     rgba(255,255,255,0.09);
+  --border-soft:    rgba(255,255,255,0.13);
+
+  /* Text */
+  --text-primary:   #eeeef5;
+  --text-secondary: #aaaabc;
+  --text-muted:     #7070848;
+  --text-faint:     #50505f;
+
+  /* Accents */
+  --accent-silver:  #a0a0b0;
+  --accent-dim:     #505560;
+
+  /* Radius */
+  --r-sm:    0.5rem;
+  --r-md:    0.875rem;
+  --r-lg:    1.25rem;
+  --r-xl:    1.75rem;
+  --r-full:  999px;
+
+  /* Transition */
+  --ease:    cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast:  0.15s var(--ease);
+  --t-base:  0.25s var(--ease);
+  --t-slow:  0.4s var(--ease);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* ── Blurred cosmic background image ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -40px; /* bleed beyond edges to avoid blur edge gaps */
+  background-image: url('/bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(0px) brightness(0.82) saturate(1.7);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Dark gradient overlay on top of the image */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 5%,  rgba(60,55,100,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 85% 95%, rgba(40,40,80,0.14)  0%, transparent 55%),
+    linear-gradient(170deg,
+      rgba(4,4,10,0.58)  0%,
+      rgba(6,6,14,0.48)  40%,
+      rgba(4,4,10,0.55)  100%
+    );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.14); }
+
+/* ── Global gradient text ── */
+.gradient-text {
+  background: var(--silver-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ── Utility: glass surface ── */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+}
